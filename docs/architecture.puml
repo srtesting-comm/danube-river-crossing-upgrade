@@ -1,0 +1,13 @@
+@startuml
+actor "Bridge Sensor" as Sensor
+actor "Engineer"
+
+rectangle "Monitoring System" {
+  Sensor --> (MQTT Broker)
+  (MQTT Broker) --> (Data Processor)
+  (Data Processor) --> (PostgreSQL DB)
+  (PostgreSQL DB) --> (Analytics Dashboard)
+}
+
+Engineer --> (Analytics Dashboard)
+@enduml
